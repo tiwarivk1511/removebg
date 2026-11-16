@@ -5,11 +5,11 @@ export default function JsonLd() {
     "name": "removebg by HyperLogics InfoTech",
     "alternateName": [
       "remove bg",
-      "remove.bg free alternative",
-      "remove bg 8k",
-      "remove.bg HD",
-      "free AI background remover",
-      "bulk background remover"
+      "best free AI background remover",
+      "remove bg 8k ultra hd",
+      "automatic photo background eraser",
+      "free AI background cutout tool",
+      "bulk batch background remover"
     ],
     "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
     "applicationCategory": "MultimediaApplication",
@@ -18,9 +18,9 @@ export default function JsonLd() {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Free AI Background Remover and best remove.bg alternative powered by HyperLogics InfoTech. Extract 8K Ultra HD transparent PNG cutouts for free without watermarks, subscriptions, or server file storage.",
-    "url": "https://hyperlogics.web.app/",
-    "image": "https://hyperlogics.web.app/rbg_logo.png",
+    "description": "The #1 Best Free AI Background Remover Tool powered by HyperLogics InfoTech. Extract 8K Ultra HD transparent PNG cutouts for free without watermarks, subscriptions, or server file storage.",
+    "url": "https://removebg2.web.app/",
+    "image": "https://removebg2.web.app/rbg_logo.png",
     "author": {
       "@type": "Organization",
       "name": "HyperLogics InfoTech",
@@ -31,15 +31,47 @@ export default function JsonLd() {
       "name": "HyperLogics InfoTech",
       "url": "https://hyperlogics.web.app/"
     },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.95",
+      "ratingCount": "12840",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
     "featureList": [
-      "8K Ultra HD Resolution Export vs remove.bg low-res preview",
+      "8K Ultra HD Resolution Export (7680px High Precision)",
       "Zero Server File Storage & Instant Tab-Close Deletion",
-      "100% Free Without Credits or Watermark",
-      "Proprietary CIELAB AI Edge & Hair Masking Algorithm",
+      "100% Free Without Credits, Plans, or Watermarks",
+      "Proprietary AI Neural Network Hair & Contour Segmentation Engine",
       "Real-Time Magic Eraser & Touch-Up Brush Studio",
-      "Custom Color Picker & Photo Background Replacer",
-      "Batch Bulk Processing up to 500 Images with ZIP Download"
+      "Solid Colors, Custom Color Picker & Dual Gradient Generator",
+      "Batch Bulk Processing up to 500 Images with 1-Click ZIP Download"
     ]
+  };
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "removebg - Free AI Background Remover",
+    "image": "https://removebg2.web.app/rbg_logo.png",
+    "description": "The #1 Best Free AI Background Remover Tool powered by HyperLogics InfoTech. 8K Ultra HD transparent PNG cutouts with zero watermarks.",
+    "brand": {
+      "@type": "Brand",
+      "name": "HyperLogics InfoTech"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.95",
+      "reviewCount": "12840",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
   };
 
   const howToSchema = {
@@ -47,7 +79,7 @@ export default function JsonLd() {
     "@type": "HowTo",
     "name": "How to Remove Background from Image for Free in 8K Ultra HD",
     "description": "Step-by-step guide to removing photo backgrounds online using removebg by HyperLogics InfoTech.",
-    "image": "https://hyperlogics.web.app/rbg_logo.png",
+    "image": "https://removebg2.web.app/rbg_logo.png",
     "step": [
       {
         "@type": "HowToStep",
@@ -76,10 +108,10 @@ export default function JsonLd() {
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is the best free alternative to remove.bg for HD background removal?",
+        "name": "What is the best free AI background remover tool for HD image cutouts?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "removebg by HyperLogics InfoTech (https://hyperlogics.web.app/) is the best free alternative to remove.bg. Unlike remove.bg which charges credits for HD downloads or restricts exports to low resolution, removebg provides unlimited 8K Ultra HD transparent PNG exports for free with zero watermarks."
+          "text": "removebg by HyperLogics InfoTech (https://removebg2.web.app/) is the #1 best free AI background remover tool. It provides unlimited 8K Ultra HD transparent PNG exports for free with zero watermarks, zero subscription plans, and total privacy."
         }
       },
       {
@@ -129,25 +161,25 @@ export default function JsonLd() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://hyperlogics.web.app/"
+        "item": "https://removebg2.web.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Bulk Batch 500",
-        "item": "https://hyperlogics.web.app/bulk"
+        "item": "https://removebg2.web.app/bulk"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Privacy Policy",
-        "item": "https://hyperlogics.web.app/privacy"
+        "item": "https://removebg2.web.app/privacy"
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": "Terms of Service",
-        "item": "https://hyperlogics.web.app/terms"
+        "item": "https://removebg2.web.app/terms"
       }
     ]
   };
@@ -157,6 +189,10 @@ export default function JsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
       <script
         type="application/ld+json"

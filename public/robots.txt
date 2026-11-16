@@ -1,7 +1,6 @@
-# Allow all search engine crawlers & AI engine agents
+# Allow all search engine crawlers, web indexers, and AI engine agents with ZERO restrictions
 User-agent: *
 Allow: /
-Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
@@ -10,6 +9,21 @@ User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: GPTBot
@@ -27,5 +41,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://hyperlogics.web.app/sitemap.xml
+Sitemap: https://removebg2.web.app/sitemap.xml
 Sitemap: https://removebg-281c8.web.app/sitemap.xml

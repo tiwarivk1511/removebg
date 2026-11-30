@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
 import FirebaseAnalytics from "@/components/FirebaseAnalytics";
 import GoogleTagManager from "@/components/GoogleTagManager";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
+import FeedbackModal from "@/components/FeedbackModal";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,8 +30,8 @@ const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "
 const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-8719202935652940";
 
 export const metadata: Metadata = {
-  title: "Remove Background from Image for Free – 8K Ultra HD AI Cutouts | removebg by HyperLogics InfoTech",
-  description: "Remove image backgrounds automatically in seconds with just one click. Don't spend hours manually picking pixels. 100% private, free 8K Ultra HD transparent PNG download with zero watermarks or server file storage. Powered by HyperLogics InfoTech.",
+  title: "Remove Background from Image for Free - removebg2",
+  description: "Remove image backgrounds automatically in 5 seconds with just one click. Don't spend hours manually picking pixels. Upload your photo now.",
   icons: {
     icon: "/rbg_logo.png",
     shortcut: "/rbg_logo.png",
@@ -114,16 +117,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Remove Background from Image for Free – 8K Ultra HD | removebg",
-    description: "Remove image backgrounds automatically in seconds with just one click. 100% private, free 8K Ultra HD transparent PNG download with zero watermarks.",
+    title: "Remove Background from Image for Free - removebg2",
+    description: "Remove image backgrounds automatically in 5 seconds with just one click. Don't spend hours manually picking pixels. Upload your photo now.",
     url: "https://removebg2.web.app/",
-    siteName: "removebg by HyperLogics InfoTech",
+    siteName: "removebg2 by HyperLogics InfoTech",
     images: [
       {
         url: "https://removebg2.web.app/rbg_logo.png",
         width: 1200,
         height: 630,
-        alt: "removebg - Free AI Background Remover by HyperLogics InfoTech",
+        alt: "removebg2 - Free AI Background Remover by HyperLogics InfoTech",
       },
     ],
     locale: "en_US",
@@ -131,8 +134,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Remove Background from Image for Free – removebg",
-    description: "Remove image backgrounds automatically in seconds with 8K Ultra HD precision and zero server file storage.",
+    title: "Remove Background from Image for Free - removebg2",
+    description: "Remove image backgrounds automatically in 5 seconds with just one click. Don't spend hours manually picking pixels. Upload your photo now.",
     images: ["https://removebg2.web.app/rbg_logo.png"],
   },
   category: "technology",
@@ -178,6 +181,8 @@ export default function RootLayout({
         </noscript>
 
         <FirebaseAnalytics />
+        <AnalyticsTracker />
+        <FeedbackModal />
         {children}
       </body>
     </html>

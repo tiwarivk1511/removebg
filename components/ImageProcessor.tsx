@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, ChangeEvent } from "react";
 import { removeBackground } from "@imgly/background-removal";
+import { logUserEvent } from "@/lib/tracker";
 import {
   Download,
   RotateCcw,
@@ -158,6 +159,7 @@ export default function ImageProcessor({
         setProgress(100);
         setProgressStep("Complete!");
         initialLoadedRef.current = true;
+        logUserEvent("single_bg_removed", { filename });
         setTimeout(() => setIsProcessing(false), 80);
       } catch (err) {
         console.error("AI Neural Background Removal Error:", err);
@@ -315,6 +317,8 @@ export default function ImageProcessor({
 
   const handleDownload = () => {
     if (!processedUrl) return;
+
+    logUserEvent("image_downloaded", { filename });
 
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");

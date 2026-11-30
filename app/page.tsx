@@ -34,7 +34,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative overflow-hidden bg-grid-pattern">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative overflow-hidden bg-grid-pattern font-sans">
       {/* Light Background Ambient Orbs */}
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-cyan-400/15 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 w-[700px] h-[700px] bg-blue-500/10 rounded-full blur-[170px] pointer-events-none" />
@@ -48,16 +48,16 @@ export default function Home() {
 
         {/* Hero Headline Section with Motion Entrance */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0.9, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center max-w-4xl mx-auto space-y-5 pt-2 px-2"
         >
           {/* Status Badge */}
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.1, duration: 0.4 }}
+            initial={{ scale: 0.95 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.3 }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-cyan-600 text-[11px] sm:text-xs font-black tracking-wide shadow-md shadow-cyan-500/10"
           >
             <span className="relative flex h-2 w-2">
@@ -69,9 +69,9 @@ export default function Home() {
 
           {/* Main Title */}
           <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
+            initial={{ y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.4 }}
             className="text-3xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 leading-[1.12]"
           >
             Remove Image Backgrounds{" "}
@@ -82,9 +82,9 @@ export default function Home() {
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
+            initial={{ y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="text-sm sm:text-xl text-slate-700 leading-relaxed font-semibold max-w-2xl mx-auto"
           >
             Upload any PNG, JPG, or WebP photo for sub-pixel AI background removal.
@@ -108,9 +108,9 @@ export default function Home() {
 
           {/* Key Stat Pills */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
+            initial={{ y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
             className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 pt-1 text-xs font-bold text-slate-800"
           >
             <span className="flex items-center gap-1.5 text-cyan-700 bg-cyan-50 px-3.5 py-1.5 rounded-full border border-cyan-200 shadow-sm">
@@ -127,9 +127,9 @@ export default function Home() {
 
         {/* Studio Mode Switcher: Responsive Single Image vs Bulk Processing Tab */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.45, duration: 0.4 }}
+          initial={{ scale: 0.98 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.3 }}
           className="flex items-center justify-center p-1 bg-slate-200/80 rounded-2xl border border-slate-300 max-w-xl w-full mx-auto shadow-inner space-x-1"
         >
           <button
@@ -165,9 +165,9 @@ export default function Home() {
               {processingMode === "single" ? (
                 <motion.div
                   key="single"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 0.9 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
+                  exit={{ opacity: 0.9 }}
                   transition={{ duration: 0.2 }}
                 >
                   {!activeImage ? (
@@ -184,9 +184,9 @@ export default function Home() {
               ) : (
                 <motion.div
                   key="bulk"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 0.9 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
+                  exit={{ opacity: 0.9 }}
                   transition={{ duration: 0.2 }}
                 >
                   <BulkProcessor />

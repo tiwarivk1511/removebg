@@ -3,6 +3,7 @@
 import { useState, useRef, ChangeEvent } from "react";
 import JSZip from "jszip";
 import { removeBackground } from "@imgly/background-removal";
+import { logUserEvent } from "@/lib/tracker";
 import {
   UploadCloud,
   FolderArchive,
@@ -152,6 +153,8 @@ export default function BulkProcessor() {
   const downloadZip = async () => {
     const completedItems = items.filter((i) => i.status === "completed" && i.processedBlobUrl);
     if (completedItems.length === 0) return;
+
+    logUserEvent("bulk_zip_exported", { totalImages: completedItems.length });
 
     setIsZipping(true);
     const zip = new JSZip();

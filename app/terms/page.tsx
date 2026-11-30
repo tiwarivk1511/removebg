@@ -1,49 +1,39 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CurrentYear from "@/components/CurrentYear";
-import { fetchLegalPolicy } from "@/lib/supabase";
+import { fetchLegalPolicy, LegalPolicyItem } from "@/lib/supabase";
 import { Scale, RefreshCw } from "lucide-react";
 
-export const metadata = {
-  title: "Terms of Service | removebg - Powered by HyperLogics InfoTech",
-  description: "Worldwide Legal Terms and Real-Time Non-Storage Conditions for removebg SaaS platform operated by HyperLogics InfoTech.",
-};
+export default function TermsPage() {
+  const [policy, setPolicy] = useState<LegalPolicyItem | null>(null);
+  const [loading, setLoading] = useState(true);
 
-const DEFAULT_TERMS_HTML = `<p>Welcome to <strong>removebg</strong> operated by <strong>HyperLogics InfoTech</strong> (<a href="https://hyperlogics.web.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-600 font-extrabold hover:underline">https://hyperlogics.web.app/</a>). By accessing or using our website, AI background removal tools, or bulk image processing API, you agree to be bound by the following Terms and Conditions:</p>
+  useEffect(() => {
+    async function loadPublishedTermsPolicy() {
+      try {
+        const data = await fetchLegalPolicy("terms");
+        if (data) setPolicy(data);
+      } catch (e) {
+        console.error("Terms Policy fetch error:", e);
+      } finally {
+        setLoading(false);
+      }
+    }
+    void loadPublishedTermsPolicy();
+  }, []);
 
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">1. Your Photo Copyright & 100% User Responsibility</h3>
-<ul class="list-disc list-inside space-y-2 pl-2 font-medium text-slate-700">
-  <li><strong>You Own Your Photos:</strong> You retain 100% full copyright, ownership, and commercial rights over all photos you upload and all transparent PNG cutouts generated.</li>
-  <li><strong>ZERO Server Storage:</strong> Your photos are NOT stored on any server disk or database. They are edited in real-time during your session and deleted immediately when you close or refresh the tab.</li>
-  <li><strong>You Take 100% Legal Responsibility:</strong> You must own or have legal permission for every photo you upload. You are strictly prohibited from uploading copyrighted images without permission, illegal content, or non-consensual images.</li>
-  <li><strong>Company Immunity:</strong> HyperLogics InfoTech acts strictly as an automated processing service. We take zero legal responsibility for what users upload.</li>
-</ul>
-
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">2. "AS IS" Service & No Guarantee of Perfection</h3>
-<ul class="list-disc list-inside space-y-2 pl-2 font-medium text-slate-700">
-  <li><strong>Provided "AS IS":</strong> The AI background removal tool, server pipeline, and website are provided strictly on an "AS IS" and "AS AVAILABLE" basis.</li>
-  <li><strong>No Perfection Guarantee:</strong> While our AI engine is highly accurate, result quality depends on photo contrast, lighting, and resolution.</li>
-</ul>
-
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">3. Service Provider & Contact Info</h3>
-<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1 mt-3">
-  <span class="font-black text-slate-900 text-base">HyperLogics InfoTech</span><br />
-  <span class="text-slate-700 font-semibold">SaaS Platform Operator for removebg</span><br />
-  Official Portal: <a href="https://hyperlogics.web.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-600 hover:underline font-extrabold">https://hyperlogics.web.app/</a>
-</div>`;
-
-export default async function TermsPage() {
-  const publishedPolicy = await fetchLegalPolicy("terms");
-
-  const title = publishedPolicy?.title || "Terms and Conditions & Commercial Usage License";
-  const htmlContent = publishedPolicy?.content || DEFAULT_TERMS_HTML;
-  const version = publishedPolicy?.version || "v1.2";
-  const updatedAt = publishedPolicy?.updated_at
-    ? new Date(publishedPolicy.updated_at).toLocaleDateString("en-US", { month: "long", year: "numeric", day: "numeric" })
+  const title = policy?.title || "Terms and Conditions & Commercial Usage License";
+  const htmlContent = policy?.content || "";
+  const version = policy?.version || "v1.2";
+  const updatedAt = policy?.updated_at
+    ? new Date(policy.updated_at).toLocaleDateString("en-US", { month: "long", year: "numeric", day: "numeric" })
     : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative overflow-hidden bg-grid-pattern">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative overflow-hidden bg-grid-pattern font-sans">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <Navbar />
@@ -75,12 +65,23 @@ export default async function TermsPage() {
           </p>
         </div>
 
-        {/* Main Terms Dynamic HTML Document Container */}
+        {/* Main Terms Dynamic Server HTML Document Container */}
         <div className="glass-card bg-white/95 rounded-3xl p-6 sm:p-10 border border-slate-200 space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed shadow-xl">
-          <div
-            className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 font-sans"
-            dangerouslySetInnerHTML={{ __html: htmlContent }}
-          />
+          {loading ? (
+            <div className="p-12 text-center text-slate-500 space-y-3">
+              <div className="w-8 h-8 border-4 border-cyan-200 border-t-cyan-600 rounded-full animate-spin mx-auto" />
+              <p className="text-xs font-black text-cyan-700">Fetching published Terms of Service from server...</p>
+            </div>
+          ) : htmlContent ? (
+            <div
+              className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 font-sans [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1"
+              dangerouslySetInnerHTML={{ __html: htmlContent }}
+            />
+          ) : (
+            <div className="p-8 text-center text-slate-500 font-extrabold text-xs">
+              No Terms of Service content has been published yet. Please configure and publish it in the Admin Legal CMS.
+            </div>
+          )}
         </div>
       </main>
 

@@ -1,54 +1,39 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CurrentYear from "@/components/CurrentYear";
-import { fetchLegalPolicy } from "@/lib/supabase";
+import { fetchLegalPolicy, LegalPolicyItem } from "@/lib/supabase";
 import { ShieldCheck, RefreshCw } from "lucide-react";
 
-export const metadata = {
-  title: "Privacy Policy | removebg - Powered by HyperLogics InfoTech",
-  description: "Worldwide Zero Server Storage Policy for removebg operated by HyperLogics InfoTech.",
-};
+export default function PrivacyPage() {
+  const [policy, setPolicy] = useState<LegalPolicyItem | null>(null);
+  const [loading, setLoading] = useState(true);
 
-const DEFAULT_PRIVACY_HTML = `<p>At <strong>removebg</strong> (operated by <strong>HyperLogics InfoTech</strong> - <a href="https://hyperlogics.web.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-600 font-extrabold hover:underline">https://hyperlogics.web.app/</a>), we guarantee complete privacy over your visual media:</p>
+  useEffect(() => {
+    async function loadPublishedPrivacyPolicy() {
+      try {
+        const data = await fetchLegalPolicy("privacy");
+        if (data) setPolicy(data);
+      } catch (e) {
+        console.error("Privacy Policy fetch error:", e);
+      } finally {
+        setLoading(false);
+      }
+    }
+    void loadPublishedPrivacyPolicy();
+  }, []);
 
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">1. ZERO Server Storage & Instant Tab-Close Auto-Deletion</h3>
-<ul class="list-disc list-inside space-y-2 pl-2 font-medium text-slate-700">
-  <li><strong>NO Server Disk Storage:</strong> Your uploaded photos are NEVER saved or stored on any server hard drive, database, or cloud disk.</li>
-  <li><strong>Real-Time Live Editing:</strong> Background removal occurs strictly in real time in your active browser session.</li>
-  <li><strong>Instant Tab-Close / Refresh Deletion:</strong> As soon as you close the browser tab or refresh the page, all image data, previews, and memory buffers are immediately and permanently deleted from the portal.</li>
-  <li><strong>NO AI Model Training:</strong> Your images are NEVER used to train public AI models, machine learning datasets, or third-party algorithms.</li>
-  <li><strong>NO Search Engine Indexing:</strong> Your images remain 100% private and are NEVER indexed, crawled, or made visible to web search engines.</li>
-</ul>
-
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">2. You Retain 100% Ownership & Copyright</h3>
-<p>You retain <strong>100% full copyright and ownership</strong> over all original images you upload, as well as the processed transparent PNG cutouts you download. You are completely free to use your exported cutouts for commercial, personal, e-commerce, or marketing projects.</p>
-
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">3. Advertising Cookies & Analytics (GDPR / CCPA)</h3>
-<p>To keep removebg 100% free for users worldwide, we display non-intrusive banner advertisements and measure site performance:</p>
-<ul class="list-disc list-inside space-y-2 pl-2 font-medium text-slate-700">
-  <li><strong>Google AdSense & Cookies:</strong> Third-party ad networks (like Google AdSense) may use cookies to serve relevant ads based on general website traffic.</li>
-  <li><strong>Opt-Out Standards:</strong> Users in the EU (GDPR) and California (CCPA) can manage or opt out of personalized ad tracking anytime via Google's official Ad Settings page.</li>
-</ul>
-
-<h3 class="text-lg font-black text-slate-900 mt-6 mb-2">4. Service Provider & Contact Info</h3>
-<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1 mt-3">
-  <span class="font-black text-slate-900 text-base">HyperLogics InfoTech</span><br />
-  <span class="text-slate-700 font-semibold">SaaS Platform Operator for removebg</span><br />
-  Official Portal: <a href="https://hyperlogics.web.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-600 hover:underline font-extrabold">https://hyperlogics.web.app/</a>
-</div>`;
-
-export default async function PrivacyPage() {
-  const publishedPolicy = await fetchLegalPolicy("privacy");
-
-  const title = publishedPolicy?.title || "Privacy Policy & Zero Server Storage Guarantee";
-  const htmlContent = publishedPolicy?.content || DEFAULT_PRIVACY_HTML;
-  const version = publishedPolicy?.version || "v1.2";
-  const updatedAt = publishedPolicy?.updated_at
-    ? new Date(publishedPolicy.updated_at).toLocaleDateString("en-US", { month: "long", year: "numeric", day: "numeric" })
+  const title = policy?.title || "Privacy Policy & Zero Server Storage Guarantee";
+  const htmlContent = policy?.content || "";
+  const version = policy?.version || "v1.2";
+  const updatedAt = policy?.updated_at
+    ? new Date(policy.updated_at).toLocaleDateString("en-US", { month: "long", year: "numeric", day: "numeric" })
     : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative overflow-hidden bg-grid-pattern">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative overflow-hidden bg-grid-pattern font-sans">
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-400/15 rounded-full blur-[140px] pointer-events-none" />
 
       <Navbar />
@@ -80,12 +65,23 @@ export default async function PrivacyPage() {
           </p>
         </div>
 
-        {/* Glassmorphism Dynamic HTML Legal Document Container */}
+        {/* Glassmorphism Dynamic Server HTML Legal Document Container */}
         <div className="glass-card bg-white/95 rounded-3xl p-6 sm:p-10 border border-slate-200 space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed shadow-xl">
-          <div
-            className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 font-sans"
-            dangerouslySetInnerHTML={{ __html: htmlContent }}
-          />
+          {loading ? (
+            <div className="p-12 text-center text-slate-500 space-y-3">
+              <div className="w-8 h-8 border-4 border-cyan-200 border-t-cyan-600 rounded-full animate-spin mx-auto" />
+              <p className="text-xs font-black text-cyan-700">Fetching published Privacy Policy from server...</p>
+            </div>
+          ) : htmlContent ? (
+            <div
+              className="prose prose-slate max-w-none text-slate-800 leading-relaxed space-y-4 font-sans [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1"
+              dangerouslySetInnerHTML={{ __html: htmlContent }}
+            />
+          ) : (
+            <div className="p-8 text-center text-slate-500 font-extrabold text-xs">
+              No Privacy Policy content has been published yet. Please configure and publish it in the Admin Legal CMS.
+            </div>
+          )}
         </div>
       </main>
 

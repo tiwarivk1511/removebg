@@ -154,7 +154,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="google-site-verification" content={googleVerification} />
-        <meta name="google-adsense-account" content="ca-pub-8719202935652940">
         <meta name="naver-site-verification" content="52d097c5b981cc6d5407437bcff989ff867e5766" />
         <meta name="google-adsense-account" content={adsenseClientId} />
         <link rel="icon" href="/rbg_logo.png" type="image/png" />
